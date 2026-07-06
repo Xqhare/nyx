@@ -3,44 +3,63 @@
 version = 4
 
 [[package]]
+name = "aequa"
+version = "1.2.2"
+source = "git+https://github.com/xqhare/aequa#faf6cbb149bb628b3539b8bb8b81c439bc397e20"
+
+[[package]]
 name = "areia"
-version = "1.0.0"
-source = "git+https://github.com/Xqhare/areia#32f0ab3f7adc21b69590f8692c3b79197706e961"
+version = "1.2.0"
+source = "git+https://github.com/Xqhare/areia#09ad37474e8b3bd2b4b1b0585006213851674a67"
+dependencies = [
+ "nemesis",
+]
 
 [[package]]
 name = "athena"
-version = "1.2.0"
-source = "git+https://github.com/Xqhare/athena#7c4b140d7d5f25a892935e6a1947e48b63ce1d67"
+version = "2.1.0"
+source = "git+https://github.com/Xqhare/athena#a05efd59d62ea4e88ebba72563182c4832aa823c"
 dependencies = [
+ "aequa",
  "libc",
+ "nemesis",
 ]
 
 [[package]]
 name = "hermes"
 version = "1.0.0"
-source = "git+https://github.com/Xqhare/hermes#a1b1248eba88cb45bdc46050f73ba9269848148f"
+source = "git+https://github.com/Xqhare/hermes#710d775f44d3957ea70aef5f2b6e39f56b49f798"
 dependencies = [
  "nabu",
 ]
 
 [[package]]
 name = "horae"
-version = "1.1.1"
-source = "git+https://github.com/Xqhare/horae#3e45c62686111087a380f891d41310f210abbd87"
+version = "1.4.0"
+source = "git+https://github.com/Xqhare/horae#ed06a2630367b907542fcff90a8fd493521992b2"
+dependencies = [
+ "aequa",
+]
 
 [[package]]
 name = "libc"
-version = "0.2.183"
+version = "0.2.186"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "b5b646652bf6661599e1da8901b3b9522896f01e736bad5f723fe7a3a27f899d"
+checksum = "68ab91017fe16c622486840e4c83c9a37afeff978bd239b5293d61ece587de66"
 
 [[package]]
 name = "nabu"
-version = "3.0.0"
-source = "git+https://github.com/Xqhare/nabu#7d7e642772ab9492d4a10fe8c84f122cb0ba4600"
+version = "4.1.0"
+source = "git+https://github.com/Xqhare/nabu#98996ff81dce11246fcd609b48ed006217c2103e"
 dependencies = [
  "athena",
+ "nemesis",
 ]
+
+[[package]]
+name = "nemesis"
+version = "1.0.0"
+source = "git+https://github.com/xqhare/nemesis#6e68e2530ce3916b70ad02e735c1bca0d7afe047"
 
 [[package]]
 name = "nyx-backend"
@@ -76,7 +95,7 @@ dependencies = [
 [[package]]
 name = "talos"
 version = "1.1.0"
-source = "git+https://github.com/Xqhare/talos#27de493e575351666c1f1c9c7a84317a7ca43472"
+source = "git+https://github.com/Xqhare/talos?rev=8c5639dfa84c3e02f39ba1bd2255b2ca5dec1174#8c5639dfa84c3e02f39ba1bd2255b2ca5dec1174"
 dependencies = [
  "libc",
 ]

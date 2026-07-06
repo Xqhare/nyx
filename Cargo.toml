@@ -12,7 +12,7 @@ athena = { git = "https://github.com/Xqhare/athena" }
 hermes = { git = "https://github.com/Xqhare/hermes" }
 areia = { git = "https://github.com/Xqhare/areia" }
 horae = { git = "https://github.com/Xqhare/horae" }
-talos = { git = "https://github.com/Xqhare/talos", rev = "0784f2a98859ce6e5043a19ec12ed4284caa4c7c" }
+talos = { git = "https://github.com/Xqhare/talos", rev = "8c5639dfa84c3e02f39ba1bd2255b2ca5dec1174" }
 
 [profile.release]
 codegen-units = 1
