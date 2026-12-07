@@ -35,13 +35,7 @@ pub fn head(
         codex,
     );
 
-    draw_top(
-        state,
-        layout,
-        codex,
-        canvas,
-        style_atlas,
-    );
+    draw_top(state, layout, codex, canvas, style_atlas);
     draw_bottom(layout, codex, canvas, style_atlas);
 }
 
@@ -94,7 +88,7 @@ fn draw_top(
     let (fps, ups) = calc_fps_ups(state.gui_run_dur, state.update_dur);
 
     let mut middle = Text::new(
-        format!("Frames per second: {} | Updates per second: {}", fps, ups),
+        format!("Frames per second: {fps} | Updates per second: {ups}"),
         codex,
     )
     .align_center();
@@ -106,7 +100,6 @@ fn draw_top(
         codex,
     );
     time.style(*style);
-
 
     uptime.render(
         canvas,

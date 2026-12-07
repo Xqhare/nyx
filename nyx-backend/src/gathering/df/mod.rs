@@ -61,63 +61,55 @@ fn parse_head(headers: &[&str]) -> NyxResult<()> {
             0 => {
                 if *header != "Filesystem" {
                     return Err(NyxError::Gathering(GatheringError::Df(format!(
-                        "Expected 'Filesystem' header, got: {}",
-                        header
+                        "Expected 'Filesystem' header, got: {header}"
                     ))));
                 }
             }
             1 => {
                 if *header != "Size" {
                     return Err(NyxError::Gathering(GatheringError::Df(format!(
-                        "Expected 'Size' header, got: {}",
-                        header
+                        "Expected 'Size' header, got: {header}"
                     ))));
                 }
             }
             2 => {
                 if *header != "Used" {
                     return Err(NyxError::Gathering(GatheringError::Df(format!(
-                        "Expected 'Used' header, got: {}",
-                        header
+                        "Expected 'Used' header, got: {header}"
                     ))));
                 }
             }
             3 => {
                 if *header != "Avail" {
                     return Err(NyxError::Gathering(GatheringError::Df(format!(
-                        "Expected 'Available' header, got: {}",
-                        header
+                        "Expected 'Available' header, got: {header}"
                     ))));
                 }
             }
             4 => {
                 if *header != "Use%" {
                     return Err(NyxError::Gathering(GatheringError::Df(format!(
-                        "Expected 'Use%' header, got: {}",
-                        header
+                        "Expected 'Use%' header, got: {header}"
                     ))));
                 }
             }
             5 => {
                 if *header != "Mounted" {
                     return Err(NyxError::Gathering(GatheringError::Df(format!(
-                        "Expected 'Mounted on' header, got: {}",
-                        header
+                        "Expected 'Mounted on' header, got: {header}"
                     ))));
                 }
             }
             6 => {
                 if *header != "on" {
                     return Err(NyxError::Gathering(GatheringError::Df(format!(
-                        "Expected 'Mounted on' header, got: {}",
-                        header
+                        "Expected 'Mounted on' header, got: {header}"
                     ))));
                 }
             }
             _ => {
                 return Err(NyxError::Gathering(GatheringError::Df(format!(
-                    "Unexpected header: {}",
-                    header
+                    "Unexpected header: {header}"
                 ))));
             }
         }

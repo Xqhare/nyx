@@ -14,7 +14,7 @@ pub fn layouter(rect: Rect) -> BTreeMap<String, Rect> {
         .add_constraint(Constraint::Percentage(80))
         .build()
         .split(canvas);
-    debug_assert!(main_layout.len() == 2);
+    debug_assert_eq!(main_layout.len(), 2);
     let head = main_layout[0];
     let (head_top, head_bottom) = {
         let head_layout = LayoutBuilder::new()
@@ -23,7 +23,7 @@ pub fn layouter(rect: Rect) -> BTreeMap<String, Rect> {
             .add_constraint(Constraint::Percentage(50))
             .build()
             .split(head);
-        debug_assert!(head_layout.len() == 2);
+        debug_assert_eq!(head_layout.len(), 2);
         (head_layout[0], head_layout[1])
     };
     let (head_top_left, head_top_middle, head_top_right) = {
@@ -34,7 +34,7 @@ pub fn layouter(rect: Rect) -> BTreeMap<String, Rect> {
             .add_constraint(Constraint::Percentage(37))
             .build()
             .split(head_top);
-        debug_assert!(head_top_layout.len() == 3);
+        debug_assert_eq!(head_top_layout.len(), 3);
         (head_top_layout[0], head_top_layout[1], head_top_layout[2])
     };
     let (head_bottom_help_text, head_bottom_rest) = {
@@ -44,7 +44,7 @@ pub fn layouter(rect: Rect) -> BTreeMap<String, Rect> {
             .add_constraint(Constraint::Percentage(50))
             .build()
             .split(head_bottom);
-        debug_assert!(head_bottom_layout.len() == 2);
+        debug_assert_eq!(head_bottom_layout.len(), 2);
         (head_bottom_layout[0], head_bottom_layout[1])
     };
     let body = main_layout[1];
@@ -56,7 +56,7 @@ pub fn layouter(rect: Rect) -> BTreeMap<String, Rect> {
             .margin(1)
             .build()
             .split(body);
-        debug_assert!(body_layout.len() == 2);
+        debug_assert_eq!(body_layout.len(), 2);
         (body_layout[0], body_layout[1])
     };
     let (body_top_top, body_top_bottom) = {
@@ -66,7 +66,7 @@ pub fn layouter(rect: Rect) -> BTreeMap<String, Rect> {
             .add_constraint(Constraint::Percentage(50))
             .build()
             .split(body_top);
-        debug_assert!(body_top_layout.len() == 2);
+        debug_assert_eq!(body_top_layout.len(), 2);
         (body_top_layout[0], body_top_layout[1])
     };
     let (body_top_top_left, body_top_top_middle, body_top_top_right) = {
@@ -77,7 +77,7 @@ pub fn layouter(rect: Rect) -> BTreeMap<String, Rect> {
             .add_constraint(Constraint::Min(1))
             .build()
             .split(body_top_top);
-        debug_assert!(body_top_layout.len() == 3);
+        debug_assert_eq!(body_top_layout.len(), 3);
         (body_top_layout[0], body_top_layout[1], body_top_layout[2])
     };
     let (body_top_bottom_left, body_top_bottom_middle, body_top_bottom_right) = {
@@ -88,7 +88,7 @@ pub fn layouter(rect: Rect) -> BTreeMap<String, Rect> {
             .add_constraint(Constraint::Min(1))
             .build()
             .split(body_top_bottom);
-        debug_assert!(body_top_layout.len() == 3);
+        debug_assert_eq!(body_top_layout.len(), 3);
         (body_top_layout[0], body_top_layout[1], body_top_layout[2])
     };
     let (body_bottom_left, body_bottom_right) = {
@@ -98,7 +98,7 @@ pub fn layouter(rect: Rect) -> BTreeMap<String, Rect> {
             .add_constraint(Constraint::Percentage(40))
             .build()
             .split(body_bottom);
-        debug_assert!(body_bottom_layout.len() == 2);
+        debug_assert_eq!(body_bottom_layout.len(), 2);
         (body_bottom_layout[0], body_bottom_layout[1])
     };
     let (body_bottom_left_top, body_bottom_left_bottom) = {
@@ -108,7 +108,7 @@ pub fn layouter(rect: Rect) -> BTreeMap<String, Rect> {
             .add_constraint(Constraint::Max(1))
             .build()
             .split(body_bottom_left);
-        debug_assert!(body_bottom_left_layout.len() == 2);
+        debug_assert_eq!(body_bottom_left_layout.len(), 2);
         (body_bottom_left_layout[0], body_bottom_left_layout[1])
     };
     let (body_bottom_right_top, body_bottom_right_bottom) = {
@@ -118,7 +118,7 @@ pub fn layouter(rect: Rect) -> BTreeMap<String, Rect> {
             .add_constraint(Constraint::Percentage(70))
             .build()
             .split(body_bottom_right);
-        debug_assert!(body_bottom_right_layout.len() == 2);
+        debug_assert_eq!(body_bottom_right_layout.len(), 2);
         (body_bottom_right_layout[0], body_bottom_right_layout[1])
     };
     BTreeMap::from([

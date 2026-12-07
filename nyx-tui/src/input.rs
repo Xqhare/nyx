@@ -9,17 +9,19 @@ pub fn input_handler(talos: &mut Talos) -> NyxResult<Option<XffValue>> {
     if let Some(events) = talos.poll_input()? {
         for event in events {
             match event {
-                Event::KeyEvent(KeyEvent {
-                    code: KeyCode::Char('q'),
-                    ..
-                })
-                | Event::KeyEvent(KeyEvent {
-                    code: KeyCode::Char('Q'),
-                    ..
-                })
-                | Event::KeyEvent(KeyEvent {
-                    code: KeyCode::Esc, ..
-                }) => return Ok(Some(XffValue::Null)),
+                Event::KeyEvent(
+                    KeyEvent {
+                        code: KeyCode::Char('q'),
+                        ..
+                    }
+                    | KeyEvent {
+                        code: KeyCode::Char('Q'),
+                        ..
+                    }
+                    | KeyEvent {
+                        code: KeyCode::Esc, ..
+                    },
+                ) => return Ok(Some(XffValue::Null)),
                 Event::KeyEvent(KeyEvent {
                     code: KeyCode::Char('c'),
                     ..

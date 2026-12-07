@@ -21,8 +21,7 @@ fn parse_uptime(input: &str) -> NyxResult<XffValue> {
     let first_part = split_comma[0].split_whitespace().collect::<Vec<&str>>();
     if first_part.len() < 2 {
         return Err(NyxError::Gathering(GatheringError::Uptime(format!(
-            "Invalid uptime output. First part too short: {:?}",
-            first_part
+            "Invalid uptime output. First part too short: {first_part:?}"
         ))));
     }
     let time = first_part[0];
@@ -39,11 +38,11 @@ fn parse_uptime(input: &str) -> NyxResult<XffValue> {
     let mut up = up_parts.join(", ");
     if let Some(rest) = up.strip_prefix("up ") {
         up = rest.to_string();
-    };
+    }
 
     let load_avg = {
         let mut index = 0;
-        for entry in split_comma.iter() {
+        for entry in &split_comma {
             if entry.trim().starts_with("load average:") {
                 break;
             }

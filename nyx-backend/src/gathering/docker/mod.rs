@@ -12,7 +12,7 @@ fn parse_docker_ps(input: &str) -> NyxResult<XffValue> {
     let lines = input.lines().collect::<Vec<&str>>();
     let headers = make_headers();
 
-    for line in lines.iter() {
+    for line in &lines {
         let split = line.split_whitespace().collect::<Vec<&str>>();
         if split.is_empty() {
             continue;

@@ -61,9 +61,7 @@ fn main() {
                 }
                 Err(err) => {
                     drop(talos);
-                    eprintln!(
-                        "Fatal: Lost connection or error from gathering server: {err:?}"
-                    );
+                    eprintln!("Fatal: Lost connection or error from gathering server: {err:?}");
                     std::process::exit(1);
                 }
             }

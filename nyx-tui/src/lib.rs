@@ -25,7 +25,7 @@ pub fn draw_state(gui_run_dur: String, state: XffValue, talos: &mut Talos) -> Op
         // No state = nothing to draw
         let _ = talos.present();
         return None;
-    };
+    }
 
     let mut error_state: Option<ErrorState> = None;
     match input_handler(talos) {
@@ -42,19 +42,19 @@ pub fn draw_state(gui_run_dur: String, state: XffValue, talos: &mut Talos) -> Op
                 }
                 _ => {
                     error_state = Some(ErrorState {
-                        message: format!("Command: {}", cmd),
+                        message: format!("Command: {cmd}"),
                     });
                 }
             },
             _ => {
                 error_state = Some(ErrorState {
-                    message: format!("Command: {}", cmd),
+                    message: format!("Command: {cmd}"),
                 });
             }
         },
         Err(e) => {
             error_state = Some(ErrorState {
-                message: format!("Error: {}", e),
+                message: format!("Error: {e}"),
             });
         }
         _ => {

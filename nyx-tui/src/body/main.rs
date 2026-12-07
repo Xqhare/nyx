@@ -147,7 +147,7 @@ fn right_bottom(
     let docker_state = dockerstate
         .as_object()
         .expect("Docker state must be an object");
-    for (_, value) in docker_state.iter() {
+    for (_, value) in docker_state {
         let value = value.as_object().expect("Value must be an object");
         let id = value.get("ID").expect("Id must exist").to_string();
         let name = value.get("Names").expect("Name must exist").to_string();
@@ -204,7 +204,7 @@ fn main_right(
         Text::new("Mounted on", codex),
     ]);
 
-    for (_, value) in df_state.iter() {
+    for (_, value) in df_state {
         let value = value.as_object().expect("Value must be an object");
         let filesystem = value
             .get("Filesystem")

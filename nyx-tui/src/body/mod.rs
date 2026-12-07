@@ -65,7 +65,7 @@ fn top_bar(
             .add_constraint(Constraint::Percentage(50))
             .build()
             .split(*shamash_area);
-        debug_assert!(tmp.len() == 2);
+        debug_assert_eq!(tmp.len(), 2);
         (tmp[0], tmp[1])
     };
     let ram_area = layout
@@ -84,7 +84,7 @@ fn top_bar(
             .add_constraint(Constraint::Percentage(50))
             .build()
             .split(*lasa_alltime_area);
-        debug_assert!(tmp.len() == 2);
+        debug_assert_eq!(tmp.len(), 2);
         (tmp[0], tmp[1])
     };
     let lasa_current_year_area = layout
@@ -97,7 +97,7 @@ fn top_bar(
             .add_constraint(Constraint::Percentage(80))
             .build()
             .split(*lasa_current_year_area);
-        debug_assert!(tmp.len() == 2);
+        debug_assert_eq!(tmp.len(), 2);
         (tmp[0], tmp[1])
     };
     let lasa_current_month_area = layout
@@ -110,7 +110,7 @@ fn top_bar(
             .add_constraint(Constraint::Percentage(80))
             .build()
             .split(*lasa_current_month_area);
-        debug_assert!(tmp.len() == 2);
+        debug_assert_eq!(tmp.len(), 2);
         (tmp[0], tmp[1])
     };
 
@@ -126,10 +126,7 @@ fn top_bar(
         let total = mem.get("total").expect("Total must be a key");
         let used = mem.get("used").expect("Used must be a key");
         let available = mem.get("available").expect("Available must be a key");
-        format!(
-            "Ram Total: {} - Used: {} - Available: {}",
-            total, used, available
-        )
+        format!("Ram Total: {total} - Used: {used} - Available: {available}")
     } else {
         "Ram state not found".to_string()
     };
@@ -138,17 +135,14 @@ fn top_bar(
         let load_avg = obj.get("load_avg").expect("Load avg must be a key");
         let (one, five, fifteen) = {
             let averages = load_avg.as_array().expect("Load avg must be an array");
-            debug_assert!(averages.len() == 3);
+            debug_assert_eq!(averages.len(), 3);
             (
                 averages[0].to_string(),
                 averages[1].to_string(),
                 averages[2].to_string(),
             )
         };
-        format!(
-            "CPU Load Avg: 1m: {} - 5m: {} - 15m: {}",
-            one, five, fifteen
-        )
+        format!("CPU Load Avg: 1m: {one} - 5m: {five} - 15m: {fifteen}")
     } else {
         "CPU state not found".to_string()
     };
@@ -227,20 +221,20 @@ fn top_bar(
         }
         (
             "Lasa alltime: ".to_string(),
-            format!("{}%", percentage_alltime),
-            format!("Year {}: ", year),
-            format!("{}%", percentage_year),
-            format!("Month {}: ", month),
-            format!("{}%", percentage_month),
+            format!("{percentage_alltime}%"),
+            format!("Year {year}: "),
+            format!("{percentage_year}%"),
+            format!("Month {month}: "),
+            format!("{percentage_month}%"),
         )
     } else {
         (
             "Lasa not installed".to_string(),
-            "".to_string(),
-            "".to_string(),
-            "".to_string(),
-            "".to_string(),
-            "".to_string(),
+            String::new(),
+            String::new(),
+            String::new(),
+            String::new(),
+            String::new(),
         )
     };
 
