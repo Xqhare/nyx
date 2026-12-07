@@ -83,6 +83,7 @@ fn run_uptime() -> NyxResult<String> {
 #[cfg(test)]
 mod tests {
     use athena::XffValue;
+    use nabu::xff;
 
     #[test]
     fn parse_simulated() {
@@ -104,7 +105,7 @@ mod tests {
         assert!(val.is_array());
         let val = val.into_array().unwrap();
         assert!(val.len() == 3);
-        assert!(val.contains(&XffValue::String("0.00".to_string())));
+        assert!(val.contains(&xff!("0.00")));
     }
 
     #[test]
